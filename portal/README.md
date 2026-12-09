@@ -62,6 +62,13 @@ docker build -t <acr>.azurecr.io/portal:latest .
 The global Terraform builds this image with `az acr build` (no local Docker
 needed) and injects `DEMOS_JSON` — you normally don't build it by hand.
 
+The portal and Insurance dashboard pin the same patched NGINX 1.30.8 Alpine
+base by digest. This includes the fixes for CVE-2026-123633 and CVE-2026-123007.
+Update both Dockerfiles when upgrading the base, rebuild both images, and verify
+the running NGINX version and revision traffic after deployment. Restarting an
+old image does not install a security update. Keep the approved deployment
+configuration aligned with the patched images before the next Terraform apply.
+
 ## Files
 
 ```
